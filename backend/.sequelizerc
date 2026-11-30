@@ -1,4 +1,4 @@
-// Tells sequelize-cli where to find the config, models, migrations and seeders
+
 const path = require('path');
 
 module.exports = {
