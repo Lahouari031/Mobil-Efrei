@@ -1,11 +1,8 @@
 const { UrgentAlert, Destination } = require('../models');
 
-// Vérifie qu'un identifiant est valide
 const validId = (id) =>
   Number.isSafeInteger(Number(id)) && Number(id) > 0;
 
-
-// 1. Récupérer les alertes actives d'une destination
 exports.listForDestination = async (req, res) => {
   const destinationId = req.params.destinationId;
 
@@ -24,8 +21,6 @@ exports.listForDestination = async (req, res) => {
   res.json(alerts);
 };
 
-
-// 2. Récupérer toutes les alertes pour l'admin
 exports.listForAdmin = async (req, res) => {
   const alerts = await UrgentAlert.findAll({
     include: [{ model: Destination, as: 'destination', attributes: ['id', 'city', 'flag'] }],
@@ -35,8 +30,6 @@ exports.listForAdmin = async (req, res) => {
   res.json(alerts);
 };
 
-
-// 3. Créer une nouvelle alerte
 exports.create = async (req, res) => {
   const { destinationId, alertDate } = req.body;
 
@@ -50,7 +43,6 @@ exports.create = async (req, res) => {
       ? req.body.details.trim()
       : '';
 
-  // Vérifier que la date est valide
   const parsedDate = new Date(`${alertDate}T00:00:00Z`);
 
   const validDate =
@@ -59,7 +51,6 @@ exports.create = async (req, res) => {
     !Number.isNaN(parsedDate.getTime()) &&
     parsedDate.toISOString().slice(0, 10) === alertDate;
 
-  // Vérifier les informations
   if (
     !validId(destinationId) ||
     !title ||
@@ -81,7 +72,6 @@ exports.create = async (req, res) => {
     });
   }
 
-  // Previous alerts are kept: the admin activates / deactivates them from the admin page
   const alert = await UrgentAlert.create({
     destinationId: Number(destinationId),
     title,
@@ -93,8 +83,6 @@ exports.create = async (req, res) => {
   res.status(201).json(alert);
 };
 
-
-// 4. Modifier ou désactiver une alerte
 exports.update = async (req, res) => {
   if (!validId(req.params.id)) {
     return res.status(400).json({ error: 'Invalid alert.' });
