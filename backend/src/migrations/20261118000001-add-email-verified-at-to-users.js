@@ -7,7 +7,6 @@ module.exports = {
       allowNull: true,
     });
 
-    // Les comptes déjà créés conservent leur accès au site.
     await queryInterface.bulkUpdate(
       'users',
       { email_verified_at: new Date() },
