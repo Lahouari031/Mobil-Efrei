@@ -1,5 +1,4 @@
 'use strict';
-// Migration: TikTok videos attached to a destination ("Videos" tab)
 module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('videos', {
