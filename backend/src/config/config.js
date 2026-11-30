@@ -1,5 +1,3 @@
-// Database configuration, read from the .env file.
-// Used both by the app (models/index.js) and by sequelize-cli (migrations / seeders).
 require('dotenv').config();
 
 const base = {
