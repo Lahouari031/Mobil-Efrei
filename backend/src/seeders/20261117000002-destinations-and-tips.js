@@ -45,7 +45,6 @@ const tipsBySlug = {
     { category: 'schedule', title: 'Typical week', content: 'Classes concentrated from Monday to Thursday, Fridays often free for road trips (Garden Route, Cederberg, Hermanus).' },
     { category: 'school-resources', title: 'EFREI documents', content: "Add here the links to the school's resources: learning agreement, mobility guide, international office contacts." },
   ],
-  // Full Budapest page: same structure as Cape Town. Details (addresses, prices, university) to be completed.
   budapest: [
     { category: 'budget', title: 'Housing', content: 'A room in a shared flat costs around €300–450 per month depending on the district (the VII, VIII and IX districts are popular with students). Start looking on Facebook groups before you arrive.' },
     { category: 'budget', title: 'Public transport', content: 'The BKK student monthly pass is very affordable with a valid student card. One pass covers metro, trams, buses and the night buses.' },
