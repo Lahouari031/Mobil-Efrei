@@ -1,5 +1,4 @@
 'use strict';
-// Migration: create the tips table (foreign key to destinations)
 module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('tips', {
