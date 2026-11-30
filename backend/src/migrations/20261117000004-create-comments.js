@@ -1,5 +1,4 @@
 'use strict';
-// Migration: create the comments table (foreign keys to users and destinations)
 module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('comments', {
