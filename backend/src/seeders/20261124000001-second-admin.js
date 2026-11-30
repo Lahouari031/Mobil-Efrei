@@ -1,10 +1,4 @@
 'use strict';
-// Seeder: a second administrator account, read from .env
-//   ADMIN2_EMAIL=firstname.lastname@efrei.net
-//   ADMIN2_USERNAME=yourname
-//   ADMIN2_PASSWORD=...
-// On an existing database, run only this seeder:
-//   npx sequelize-cli db:seed --seed 20261124000001-second-admin.js
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 
