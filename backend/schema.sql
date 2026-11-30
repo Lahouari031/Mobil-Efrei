@@ -1,6 +1,5 @@
 -- Mobil'Efrei database schema (reference). The database is normally created with the migrations: npm run db:migrate
 -- Generated from the migrations on 2026-11-24 (mysqldump --no-data)
-/*M!999999\- enable the sandbox mode */ 
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
