@@ -1,4 +1,3 @@
-// Comment model: a student's feedback about a destination
 const { DataTypes } = require('sequelize');
 
 module.exports = (sequelize) =>
