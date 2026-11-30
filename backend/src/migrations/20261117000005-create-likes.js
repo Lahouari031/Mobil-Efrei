@@ -1,5 +1,4 @@
 'use strict';
-// Migration: create the likes table (many-to-many users <-> comments)
 module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('likes', {
@@ -18,7 +17,6 @@ module.exports = {
       },
       created_at: { type: Sequelize.DATE, allowNull: false },
     });
-    // Prevents a user from liking the same comment twice
     await queryInterface.addIndex('likes', ['user_id', 'comment_id'], { unique: true, name: 'likes_user_comment_unique' });
   },
   async down(queryInterface) {
