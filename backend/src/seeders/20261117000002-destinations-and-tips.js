@@ -1,8 +1,4 @@
 'use strict';
-// Seeder: the 3 test destinations and a first set of tips.
-// ⚠️ Starter content: review, complete and correct it with your own experience
-// (budgets, universities, places) before the presentation.
-
 const destinations = [
   {
     slug: 'cape-town',
@@ -14,7 +10,7 @@ const destinations = [
       'Between the ocean and Table Mountain, Cape Town offers a semester taught in English, breathtaking nature, a lively student scene and a reasonable cost of living. Stay alert about safety and how you get around, especially at night.',
     language: 'English (12 official languages)',
     currency: 'Rand (ZAR)',
-    monthly_budget: 750,
+    monthly_budget: 600,
     image_url: 'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=1600',
   },
   {
@@ -27,28 +23,15 @@ const destinations = [
       'Split in two by the Danube, Budapest mixes thermal baths, ruin bars and a huge Erasmus community. Classes are taught in English and the city is a perfect base to travel around Central Europe.',
     language: 'Hungarian (classes in English)',
     currency: 'Forint (HUF)',
-    monthly_budget: 800,
+    monthly_budget: 700,
     image_url: 'https://images.unsplash.com/photo-1551867633-194f125bddfa?w=1600',
   },
-  {
-    slug: 'warsaw',
-    country: 'Poland',
-    city: 'Warsaw',
-    university: 'To be completed',
-    flag: '🇵🇱',
-    summary:
-      'Poland offers a dynamic student life, beautifully rebuilt cities and a cost of living lower than in France. Ideal to discover Eastern Europe and travel easily by train.',
-    language: 'Polish (classes in English)',
-    currency: 'Złoty (PLN)',
-    monthly_budget: 750,
-    image_url: 'https://images.unsplash.com/photo-1519197924294-4ba991a11128?w=1600',
-  },
+  
 ];
 
-// Tips indexed by destination slug
 const tipsBySlug = {
   'cape-town': [
-    { category: 'budget', title: 'Housing', content: 'Expect around €350–500 per month for a room in a shared flat or student residence near campus (Observatory, Rondebosch, Gardens). To be checked against your own experience.' },
+    { category: 'budget', title: 'Housing', content: 'Expect around €200 for the whole semester in MoTown by Mojo Hotel. To be checked against your own experience.' },
     { category: 'budget', title: 'Groceries and going out', content: 'Supermarkets (Pick n Pay, Checkers, Woolworths) are cheaper than in France. A restaurant meal often costs €8–15.' },
     { category: 'places', title: 'Old Biscuit Mill', content: 'The Saturday morning market in Woodstock: street food, local designers and a great vibe to kick off the weekend.', address: '373-375 Albert Road, Woodstock, Cape Town', latitude: -33.927530, longitude: 18.457340 },
     { category: 'places', title: "Lion's Head at sunrise", content: 'About a 1.5-hour round-trip hike, best done in a group. 360° view over the city, Table Mountain and the ocean.', address: "Lion's Head trailhead, Signal Hill Road, Cape Town", latitude: -33.935200, longitude: 18.389300 },
@@ -79,14 +62,6 @@ const tipsBySlug = {
     { category: 'schedule', title: 'Typical week', content: 'To be completed: class days, free days and weekend trips (Vienna, Bratislava and Lake Balaton are a few hours away by train).' },
     { category: 'school-resources', title: 'EFREI documents', content: "Add here the links to the school's resources for this destination: learning agreement, partner university, international office contacts." },
   ],
-  warsaw: [
-    { category: 'budget', title: 'Housing', content: 'Expect around €300–450 per month for a room in Warsaw, a bit less in other university cities.' },
-    { category: 'budget', title: 'Eating on a budget', content: 'Milk bars ("bar mleczny") serve traditional Polish dishes at low prices: pierogi, soups, naleśniki.' },
-    { category: 'places', title: 'Old Town and Łazienki Park', content: 'The Old Town, rebuilt after the war, and the huge Łazienki Park for sunny days.' },
-    { category: 'student-life', title: 'Getting around', content: 'The Jakdojade app lets you plan your trips and buy public transport tickets.' },
-    { category: 'culture-language', title: 'A few words of Polish', content: '"Cześć" (hi), "Dziękuję" (thank you), "Na zdrowie" (cheers!).' },
-    { category: 'school-resources', title: 'EFREI documents', content: "Add here the links to the school's resources for this destination." },
-  ],
 };
 
 module.exports = {
@@ -96,8 +71,6 @@ module.exports = {
       'destinations',
       destinations.map((d) => ({ ...d, created_at: now, updated_at: now }))
     );
-
-    // Fetch the generated ids to link each tip to its destination
     const rows = await queryInterface.sequelize.query('SELECT id, slug FROM destinations', {
       type: queryInterface.sequelize.QueryTypes.SELECT,
     });
