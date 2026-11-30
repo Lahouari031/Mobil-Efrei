@@ -1,15 +1,8 @@
-// Comments and likes controller
-// A signed-in user can: read, post, edit/delete THEIR comments, like other comments.
-// The admin can delete any comment (moderation).
 const { Comment, Like, User, Destination, sequelize } = require('../models');
 const { validateComment } = require('../validators');
 
-// SQL sub-query counting the likes of each comment.
-// It contains no user input, so there is no injection risk.
 const LIKE_COUNT = sequelize.literal('(SELECT COUNT(*) FROM likes AS l WHERE l.comment_id = `Comment`.`id`)');
 
-// GET /api/destinations/:destinationId/comments  (Read)
-// The most liked comments come first, then the most recent ones
 exports.listForDestination = async (req, res) => {
   const comments = await Comment.findAll({
     where: { destinationId: req.params.destinationId },
@@ -18,7 +11,6 @@ exports.listForDestination = async (req, res) => {
     order: [[sequelize.literal('likeCount'), 'DESC'], ['createdAt', 'DESC']],
   });
 
-  // One single query to know which comments the current user has liked
   const ids = comments.map((c) => c.id);
   const myLikes = ids.length
     ? await Like.findAll({ where: { userId: req.session.userId, commentId: ids }, attributes: ['commentId'] })
@@ -39,7 +31,6 @@ exports.listForDestination = async (req, res) => {
   );
 };
 
-// POST /api/destinations/:destinationId/comments  (Create)
 exports.create = async (req, res) => {
   const errors = validateComment(req.body);
   if (errors.length) return res.status(400).json({ error: errors.join(' ') });
@@ -50,12 +41,11 @@ exports.create = async (req, res) => {
   const comment = await Comment.create({
     content: req.body.content.trim(),
     destinationId: destination.id,
-    userId: req.session.userId, // the author comes from the session, never from the body
+    userId: req.session.userId, 
   });
   res.status(201).json(comment);
 };
 
-// PUT /api/comments/:id  (Update - author only)
 exports.update = async (req, res) => {
   const comment = await Comment.findByPk(req.params.id);
   if (!comment) return res.status(404).json({ error: 'Comment not found.' });
@@ -69,7 +59,7 @@ exports.update = async (req, res) => {
   res.json(comment);
 };
 
-// DELETE /api/comments/:id  (Delete - author or admin)
+// DELETE : /api/comments/:id
 exports.remove = async (req, res) => {
   const comment = await Comment.findByPk(req.params.id);
   if (!comment) return res.status(404).json({ error: 'Comment not found.' });
@@ -80,7 +70,6 @@ exports.remove = async (req, res) => {
   res.status(204).end();
 };
 
-// POST /api/comments/:id/like  (Create a like)
 exports.like = async (req, res) => {
   const comment = await Comment.findByPk(req.params.id);
   if (!comment) return res.status(404).json({ error: 'Comment not found.' });
@@ -90,7 +79,6 @@ exports.like = async (req, res) => {
   res.json({ likeCount, likedByMe: true });
 };
 
-// DELETE /api/comments/:id/like  (Delete a like)
 exports.unlike = async (req, res) => {
   await Like.destroy({ where: { userId: req.session.userId, commentId: req.params.id } });
   const likeCount = await Like.count({ where: { commentId: req.params.id } });
