@@ -1,4 +1,4 @@
-// Tips controller: full CRUD, write operations are admin-only
+
 const { Tip, Destination } = require('../models');
 const { validateTip } = require('../validators');
 
@@ -9,12 +9,10 @@ const pick = (body) => ({
   content: body.content.trim(),
   link: body.link?.trim() || null,
   address: body.address?.trim() || null,
-  // Empty string / null => the tip is simply not shown on the map
   latitude: body.latitude === '' || body.latitude == null ? null : Number(body.latitude),
   longitude: body.longitude === '' || body.longitude == null ? null : Number(body.longitude),
 });
 
-// GET /api/tips?destinationId=1  (Read)
 exports.list = async (req, res) => {
   const where = {};
   if (req.query.destinationId) where.destinationId = Number(req.query.destinationId);
@@ -26,7 +24,6 @@ exports.list = async (req, res) => {
   res.json(tips);
 };
 
-// POST /api/tips  (Create)
 exports.create = async (req, res) => {
   const errors = validateTip(req.body);
   if (errors.length) return res.status(400).json({ error: errors.join(' ') });
@@ -36,7 +33,6 @@ exports.create = async (req, res) => {
   res.status(201).json(tip);
 };
 
-// PUT /api/tips/:id  (Update)
 exports.update = async (req, res) => {
   const tip = await Tip.findByPk(req.params.id);
   if (!tip) return res.status(404).json({ error: 'Tip not found.' });
@@ -46,7 +42,6 @@ exports.update = async (req, res) => {
   res.json(tip);
 };
 
-// DELETE /api/tips/:id  (Delete)
 exports.remove = async (req, res) => {
   const deleted = await Tip.destroy({ where: { id: req.params.id } });
   if (!deleted) return res.status(404).json({ error: 'Tip not found.' });
