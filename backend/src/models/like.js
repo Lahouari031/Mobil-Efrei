@@ -1,5 +1,4 @@
-// Like model: join table User <-> Comment.
-// A user can like a given comment only once (unique index on the pair).
+
 const { DataTypes } = require('sequelize');
 
 module.exports = (sequelize) =>
