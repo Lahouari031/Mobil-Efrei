@@ -1,8 +1,6 @@
-// Destinations controller (full CRUD; create / update / delete are admin-only)
 const { Destination, Tip } = require('../models');
 const { validateDestination } = require('../validators');
 
-// Keeps only the allowed fields (prevents a client from changing the id or other columns)
 const pick = (body) => ({
   slug: body.slug?.trim(),
   country: body.country?.trim(),
@@ -16,13 +14,11 @@ const pick = (body) => ({
   imageUrl: body.imageUrl?.trim() || null,
 });
 
-// GET /api/destinations  (Read - list)
 exports.list = async (req, res) => {
   const destinations = await Destination.findAll({ order: [['country', 'ASC']] });
   res.json(destinations);
 };
 
-// GET /api/destinations/:slug  (Read - details with tips)
 exports.getBySlug = async (req, res) => {
   const destination = await Destination.findOne({
     where: { slug: req.params.slug },
@@ -33,7 +29,6 @@ exports.getBySlug = async (req, res) => {
   res.json(destination);
 };
 
-// POST /api/destinations  (Create - admin)
 exports.create = async (req, res) => {
   const errors = validateDestination(req.body);
   if (errors.length) return res.status(400).json({ error: errors.join(' ') });
@@ -41,7 +36,6 @@ exports.create = async (req, res) => {
   res.status(201).json(destination);
 };
 
-// PUT /api/destinations/:id  (Update - admin)
 exports.update = async (req, res) => {
   const destination = await Destination.findByPk(req.params.id);
   if (!destination) return res.status(404).json({ error: 'Destination not found.' });
@@ -51,7 +45,6 @@ exports.update = async (req, res) => {
   res.json(destination);
 };
 
-// DELETE /api/destinations/:id  (Delete - admin)
 exports.remove = async (req, res) => {
   const deleted = await Destination.destroy({ where: { id: req.params.id } });
   if (!deleted) return res.status(404).json({ error: 'Destination not found.' });
