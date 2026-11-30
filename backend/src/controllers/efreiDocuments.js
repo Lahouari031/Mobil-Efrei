@@ -16,14 +16,12 @@ const pptxPath = path.join(
   'efrei-guide.pptx'
 );
 
-// Vérifier si l'étudiant a déjà débloqué le fichier
 exports.status = (req, res) => {
   res.json({
     unlocked: req.session.efreiDocumentUnlocked === true
   });
 };
 
-// Vérifier le code saisi
 exports.unlock = (req, res) => {
   const expectedCode = process.env.EFREI_DOCUMENT_CODE;
   const code = req.body?.code;
@@ -60,7 +58,6 @@ exports.unlock = (req, res) => {
   });
 };
 
-// Vérifier que le document est débloqué
 function checkAccess(req, res) {
   if (req.session.efreiDocumentUnlocked !== true) {
     res.status(403).json({
@@ -72,7 +69,6 @@ function checkAccess(req, res) {
   return true;
 }
 
-// Lire les diapositives au format PDF
 exports.preview = (req, res) => {
   if (!checkAccess(req, res)) return;
 
@@ -87,7 +83,6 @@ exports.preview = (req, res) => {
   res.sendFile(pdfPath);
 };
 
-// Télécharger le véritable PowerPoint
 exports.download = (req, res) => {
   if (!checkAccess(req, res)) return;
 
