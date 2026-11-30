@@ -1,5 +1,4 @@
 'use strict';
-// Seeder: creates an administrator account used to manage tips (admin area)
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 
