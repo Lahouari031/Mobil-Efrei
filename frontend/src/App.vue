@@ -1,4 +1,4 @@
-<!-- Root component: navigation bar + current page + footer -->
+
 <template>
   <NavBar />
   <main :class="{ page: !$route.meta.immersive }" class="main">
