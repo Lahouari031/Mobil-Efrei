@@ -1,4 +1,4 @@
-// Video model: a TikTok video shown in the "Videos" tab of a destination
+
 const { DataTypes } = require('sequelize');
 
 module.exports = (sequelize) =>
