@@ -1,4 +1,4 @@
-// User model: an EFREI student registered on the platform
+
 const { DataTypes } = require('sequelize');
 
 module.exports = (sequelize) =>
@@ -10,7 +10,6 @@ module.exports = (sequelize) =>
         type: DataTypes.STRING(120),
         allowNull: false,
         unique: true,
-        // Second validation layer, at model level
         validate: { isEmail: true, is: /@efrei\.(net|fr)$/i },
       },
       username: {
@@ -19,7 +18,7 @@ module.exports = (sequelize) =>
         unique: true,
         validate: { is: /^[a-zA-Z0-9_]{3,20}$/ },
       },
-      // The password is NEVER stored in plain text: only its bcrypt hash
+  
       passwordHash: { type: DataTypes.STRING(100), allowNull: false },
       role: { type: DataTypes.ENUM('user', 'admin'), allowNull: false, defaultValue: 'user' },
       emailVerifiedAt: { type: DataTypes.DATE, allowNull: true },
