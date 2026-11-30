@@ -1,5 +1,4 @@
 'use strict';
-// Migration: create the users table
 module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('users', {
