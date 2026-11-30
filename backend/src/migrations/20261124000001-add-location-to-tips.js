@@ -1,5 +1,4 @@
 'use strict';
-// Migration: optional address + GPS coordinates on tips (used by the "Map" tab)
 module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.addColumn('tips', 'address', { type: Sequelize.STRING(255), allowNull: true });
