@@ -1,11 +1,10 @@
-// Entry point: connects to the database, then starts the HTTP server
+
 require('dotenv').config();
 const app = require('./app');
 const { sequelize } = require('./models');
 
 const PORT = process.env.PORT || 3000;
 
-// Explains the most common set-up mistakes (shown in the terminal)
 function databaseHint(err) {
   const code = err.original?.code || err.parent?.code || '';
   const where = `${process.env.DB_HOST}:${process.env.DB_PORT}`;
